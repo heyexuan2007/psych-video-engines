@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>粉笔黑板</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/lxgw-wenkai/500.css">
+<style>
+  html, body { margin: 0; overflow: hidden; background: #1b342c; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+// 画幅 ?w=&h=（默认竖屏 1080×1920）；剧本 ?script=/styles/chalkboard/剧本/模板.txt
+(function () { const P = new URLSearchParams(location.search), c = document.getElementById('cv'); c.width = +(P.get('w') || 1080); c.height = +(P.get('h') || 1920); })();
+</script>
+<script src="chalk.js"></script>
+<script src="human.js"></script>
+<script src="shots.js"></script>
+<script src="anim.js"></script>
+<script type="module" src="film.js"></script>
+</body>
+</html>
