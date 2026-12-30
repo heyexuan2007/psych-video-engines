@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>舌头地图</title>
+<link rel="stylesheet" href="/styles/node_modules/@fontsource-variable/noto-sans-sc/index.css">
+<link rel="stylesheet" href="/styles/node_modules/@fontsource-variable/noto-serif-sc/index.css">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "/styles/node_modules/three/build/three.module.js", "three/addons/": "/styles/node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="ui"></canvas>
+<script src="../fonts.js"></script>
+<script type="module">
+  await fontsReady();
+  await import('./film.js');
+</script>
+</body>
+</html>

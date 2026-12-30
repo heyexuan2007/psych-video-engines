@@ -11,7 +11,9 @@ PY=${PYTHON:-python}
 [ -f "$DIR/index.html" ] || { echo "找不到 $DIR/index.html"; exit 1; }
 cd "$ROOT"
 mkdir -p "$DIR/out/cover"
-node render/readcheck.mjs "$DIR" --step 0.05 --cjk-cps 6 --pad 0.5 | grep -E "BAD|never" || echo "readcheck ok"
+if grep -q fonts.js "$DIR/index.html" && [ ! -d "$ROOT/styles/node_modules" ]; then echo "先运行：npm install --prefix styles"; exit 1; fi
+if [ -f "$DIR/tools/bake.mjs" ] && [ ! -d "$DIR/mesh" ]; then node "$DIR/tools/bake.mjs"; fi   # 橡皮泥：先把模型算出来
+node render/readcheck.mjs "$DIR" --step 0.05 --cjk-cps 6 --pad 0.5 --q "check=1" | grep -E "BAD|never" || echo "readcheck ok"
 node render/events.mjs "$DIR"
 node render/video.mjs "$DIR" --fps 30 --workers 4 --out "$DIR/out/video.mp4"
 "$PY" "$DIR/mix.py"

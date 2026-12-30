@@ -184,7 +184,7 @@ node chalk.mjs 出片 我的第一条 横屏
 
 这部分要会写代码。每一套都做出过完整的短视频，换一集需要重写剧情代码。
 
-下面是五套心理学短视频画风（35–43 秒一集），外加两套音乐 MV 画风。画面、角色、字幕、音效全部由程序生成。
+下面是十一套心理和科普短视频画风（35–49 秒一集），外加两套音乐 MV 画风。画面、角色、字幕、音效全部由程序生成。
 
 | 画风 | 效果 | 用在哪一集 |
 |---|---|---|
@@ -193,6 +193,12 @@ node chalk.mjs 出片 我的第一条 横屏
 | **超市 POP 价签** `pop-price-tag` | ![](docs/images/pop-price-tag.jpg) | 锚定效应：你以为是自己判断的 |
 | **神秘塔罗** `mystic-tarot` | ![](docs/images/mystic-tarot.jpg) | 巴纳姆效应：被说中不代表被看穿 |
 | **拟手绘** `hand-drawn` | ![](docs/images/hand-drawn.jpg) | 第一印象：0.1 秒你就给他打了分 |
+| **霓虹灯管** `neon-tube` | ![](docs/images/neon-tube.jpg) | 蔡格尼克效应：没演完的剧为什么放不下 |
+| **唱片播放器** `vinyl-player` | ![](docs/images/vinyl-player.jpg) | 曝光效应：一首歌为什么越听越上头 |
+| **拍立得软木板** `polaroid-board` | ![](docs/images/polaroid-board.jpg) | 选择盲视：照片被调包，你会发现吗 |
+| **十字绣** `cross-stitch` | ![](docs/images/cross-stitch.jpg) | 巧合：撞衫 4 次是不是缘分 |
+| **钢卷尺** `tape-measure` | ![](docs/images/tape-measure.jpg) | 刷抖音一年，手指划了多远 |
+| **橡皮泥定格** `clay-stopmotion` | ![](docs/images/clay-stopmotion.jpg) | 你学过的舌头地图是错的 |
 
 ### 每套画风的做法
 
@@ -201,6 +207,12 @@ node chalk.mjs 出片 我的第一条 横屏
 - **超市 POP 价签**：荧光卡纸配马克笔。黑色粗描边，填色故意错位，数字是逐笔写出来的“泡泡字”。整个画面每秒轻微扭动 8 次，像手绘动画的“沸腾线”。
 - **神秘塔罗**：在舞台追光的基础上做成占卜氛围，有星盘、原创塔罗牌、金线小人和烛光。
 - **拟手绘**：米白纸面配铅笔线。线条每秒抖动 8 次，用蓝、红、黑三色，再加黄色荧光笔做强调。
+- **霓虹灯管**：雨夜的砖墙上挂着灯管。每根灯管先画外圈的光晕，再画发亮的芯，会启辉、会接触不良；地面再倒映一遍。
+- **唱片播放器**：奶油色纸底、粗墨线、珊瑚红和薄荷绿。唱片、进度条和“×几遍”的大数字串起全片。
+- **拍立得软木板**：一整块软木板就是全部场景，镜头在上面推拉平移。照片会显影、翻面、被调包，用图钉和红毛线连起来，人脸也是代码画的。
+- **十字绣**：字和图案都是一针一针的小叉，能逐针绣出来，也能崩成线头。
+- **钢卷尺**：浅色木工台上，黄色卷尺能横拉、竖拉、拐弯，刻度跟着长度走。
+- **橡皮泥定格**：three.js 做的 3D 粘土，每秒约 15 个姿势，一卡一卡的像真的定格动画。模型由代码算出来，配乐也是代码写的小曲。
 
 ### 音乐 MV 画风
 
@@ -242,9 +254,10 @@ npx remotion studio
 chalk.mjs            粉笔黑板：改剧本出片
 styles/chalkboard/   粉笔黑板的画笔、镜头、音效；剧本在 剧本/ 里
 render/              渲染工具（无头浏览器逐帧截图 → ffmpeg 编码）
+styles/package.json  后六套用的字体和 3D 库
 styles/<画风>/
   index.html         页面入口，1920×1080 canvas
-  engine.js          画风引擎
+  engine.js          画风引擎（橡皮泥定格拆成了好几个文件，剧情在 film.js）
   scenes/            角色、道具、剧情（film.js）、封面
   mix.py             按事件合成音效
   tools/             音效库、字幕导出等
@@ -265,6 +278,17 @@ pip install -r requirements.txt
 sh build.sh stage-spotlight 全场都在看你吗
 ```
 
+最后加进来的六套（霓虹灯管到橡皮泥定格）还要多装一次字体和 3D 库，在仓库根目录运行：
+
+```bash
+npm install --prefix styles
+sh build.sh neon-tube 蔡格尼克效应
+```
+
+橡皮泥定格要逐帧算 3D 光影，这里用独立显卡约 10 分钟一条，其他几套一两分钟。
+
+除了橡皮泥定格自带小曲，其他几套都只有音效，配乐自己加。拍立得、十字绣、钢卷尺的动作是按每分钟 112 拍排的，配同样速度的曲子能卡上点。
+
 成片、字幕和封面会输出到 `styles/<画风>/out/`。
 
 只想看某一帧，可以单独截图：
@@ -279,7 +303,7 @@ node render/still.mjs styles/hand-drawn 6 --out styles/hand-drawn/out/stills
 
 `render/` 中的逐帧渲染工具来自 [lemo-opuscar](render/LICENSE-lemo-opuscar)（MIT）。所有画风引擎、角色和剧情都是本仓库原创。
 
-粉笔黑板用的字体是[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)（SIL OFL 1.1，可以免费商用），安装时自动下载，不放在仓库里。
+粉笔黑板用的字体是[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)（SIL OFL 1.1，可以免费商用），安装时自动下载，不放在仓库里。后六套用的是思源黑体、思源宋体、马善政楷书和 Inconsolata（都是 SIL OFL 1.1），橡皮泥定格还用了 [three.js](https://threejs.org/)（MIT），同样是安装时下载。
 
 ## 许可证
 

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "改几行字就能出一条粉笔黑板短视频；另有五套心理学短视频画风引擎",
+  "description": "改几行字就能出一条粉笔黑板短视频；另有十一套心理和科普短视频画风引擎",
   "engines": {
     "node": ">=20"
   },

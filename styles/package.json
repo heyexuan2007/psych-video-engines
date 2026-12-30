@@ -1,0 +1,12 @@
+{
+  "name": "psych-video-engines-styles",
+  "private": true,
+  "description": "只有写代码的画风才用到：开源字体（都是 SIL OFL 1.1）和 three.js（MIT）",
+  "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "6.0.1",
+    "@fontsource-variable/noto-serif-sc": "6.0.1",
+    "@fontsource/inconsolata": "6.0.1",
+    "@fontsource/ma-shan-zheng": "6.0.1",
+    "three": "0.170.0"
+  }
+}

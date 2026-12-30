@@ -9,3 +9,5 @@ mv-styles/*/public/*.ttf
 mv-styles/*/public/*.mp3
 mv-styles/*/assets/*.wav
 .remotion/
+styles/*/events.json
+styles/clay-stopmotion/mesh/

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>刷抖音一年，手指划了多远</title>
+<link rel="stylesheet" href="/styles/node_modules/@fontsource-variable/noto-sans-sc/index.css">
+<style>
+  @font-face { font-family: 'Mono'; src: url(/styles/node_modules/@fontsource/inconsolata/files/inconsolata-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+  html, body { margin: 0; overflow: hidden; background: #000; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script src="../fonts.js"></script>
+<script src="engine.js"></script>
+<script src="scenes/film.js"></script>
+<script src="scenes/cover.js"></script>
+<script>fontsReady().then(boot);</script>
+</body>
+</html>
